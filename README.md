@@ -60,6 +60,8 @@ release checksums. The release App should be scoped to the consumer repository.
 for an exact `vMAJOR.MINOR.PATCH[-PRERELEASE]` tag. The caller pins the workflow
 implementation at the same commit as its reusable workflow reference. Keep those
 two pins aligned when updating the release component. CI verifies the pair before running the language checks.
+The four-repository design keeps the release implementation with its reusable
+workflow. The normal separate release action would require another repository.
 
 The default [`release.toml`](release.toml) builds Linux and macOS binaries for
 AMD64/ARM64 and a Windows AMD64 executable. It tests and builds on native runners,

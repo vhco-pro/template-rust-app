@@ -35,6 +35,9 @@ def component(name, sha):
     actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=destination, text=True).strip()
     if actual != sha:
         raise ValueError(f'Unexpected checked-out commit for {name}')
+    dirty = subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=all'], cwd=destination, text=True)
+    if dirty:
+        raise ValueError(f'Modified cached component {name}; remove its ignored cache directory and retry')
     return destination
 
 
