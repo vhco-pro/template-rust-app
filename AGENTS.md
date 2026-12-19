@@ -18,3 +18,10 @@ A consumer replaces the sample CLI and product profile with its own application.
 - Enable the repository hook with `git config core.hooksPath .githooks` after
   installing the toolchain and check utilities.
 - Keep Cargo dependencies locked and run actual fixture checks for pipeline changes.
+
+## Repository maintenance
+
+Use the [maintenance settings](.vh-adlc/maintenance.yaml) for `vhco-pro/template-rust-app`.
+Its owner approved apply mode for the applicable GitHub security settings.
+When creating a repository from this template, set its own repository identity
+and use check mode until its owner approves applying settings.

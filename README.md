@@ -11,7 +11,9 @@ code.
 2. Clone it and rename the package in `Cargo.toml`, `tests/cli.rs` and `release.toml`.
    Adjust the Rust imports in the CLI and regenerate `Cargo.lock` if needed.
 3. Run `cargo run --locked -- --version` to exercise the starter.
-4. Open a pull request or push a branch. The first public CI run needs no release credentials.
+4. Set `repository` in `.vh-adlc/maintenance.yaml` to your own `OWNER/NAME` and
+   set `security_settings: check` until you approve enabling repository settings.
+5. Open a pull request or push a branch. The first public CI run needs no release credentials.
 
 The Rust version and required components live in [`rust-toolchain.toml`](rust-toolchain.toml).
 The included application uses a stable, exact version, with strict Clippy and unsafe-code
