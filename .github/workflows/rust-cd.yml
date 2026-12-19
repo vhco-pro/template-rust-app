@@ -1,0 +1,21 @@
+name: Rust CD
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    uses: vhco-pro/rust-release-workflow/.github/workflows/rust-release.yml@a7c945baccc2ba209854051f618424c4678ca33e # v0.1.0
+    with:
+      implementation-ref: a7c945baccc2ba209854051f618424c4678ca33e # v0.1.0
+      publish: ${{ vars.RUST_RELEASE_ENABLED == 'true' && vars.RELEASE_SIGNING_FINGERPRINT != '' }}
+      source-scan: ${{ github.event.repository.private }}
+      signing-fingerprint: ${{ vars.RELEASE_SIGNING_FINGERPRINT }}
+    secrets:
+      pgp-private-key: ${{ secrets.PGP_PRIVATE_KEY }}

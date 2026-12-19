@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+export CARGO_HOME="$PWD/.tools/cargo"
+export RUSTUP_HOME="$PWD/.tools/rustup"
+export PATH="$PWD/.tools/bin:$CARGO_HOME/bin:$PATH"
+cargo fmt --all -- --check
+gitleaks git --pre-commit --staged --redact --no-banner .

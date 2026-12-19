@@ -1,0 +1,48 @@
+name: Rust checks
+
+on:
+  workflow_call:
+    inputs:
+      source-scan:
+        description: Run the report-only Semgrep CE source scan
+        type: boolean
+        default: false
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      CARGO_HOME: ${{ github.workspace }}/.tools/cargo
+      RUSTUP_HOME: ${{ github.workspace }}/.tools/rustup
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Checkout the exact source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check release implementation pin
+        run: python scripts/check-release-pin.py
+      - name: Verify Rust workspace
+        id: rust
+        uses: vhco-pro/rust-ci-action@8080db47472ada7361426e27ff5b4822682f3b51 # v0.1.0
+        with:
+          source-scan: ${{ inputs.source-scan }}
+      - name: Retain coverage and SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rust-ci-evidence
+          path: ${{ steps.rust.outputs.evidence-dir }}
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7

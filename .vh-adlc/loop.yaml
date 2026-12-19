@@ -1,0 +1,7 @@
+schema_version: 1
+verification_rungs:
+  - name: rust-verify
+    when: always
+    command: bash scripts/local-verify.sh
+    timeout_minutes: 30
+ci_trigger: automatic

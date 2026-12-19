@@ -1,0 +1,33 @@
+name: Rust CI
+
+on:
+  push:
+    branches: ['**', '!vh-adlc/work-ownership']
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: rust-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}
+
+jobs:
+  verify:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/rust-checks.yml
+
+  # The same versioning workflow used by Go decides whether a branch may tag.
+  version:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref_type == 'branch' && github.ref_name != 'vh-adlc/work-ownership'
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: vhco-pro/version-workflow/.github/workflows/version.yml@3b78b04df802ea1592cbe19338d7a882d1888389 # v0.1.0
+    with:
+      dry-run: ${{ vars.RUST_RELEASE_ENABLED != 'true' || vars.RELEASE_APP_CLIENT_ID == '' }}
+      release-app-client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+    secrets:
+      release-app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
